@@ -10,12 +10,17 @@ import os
 TRUTH = "The 'we should catch up soon' you both mean is the polite way of saying goodbye."
 
 
+def write_entry(path: str, text: str) -> None:
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+
+
 def main() -> None:
+    assert 1 <= len(TRUTH) <= 200, "truth must be 1-200 chars"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(TRUTH)
+    write_entry(path, TRUTH)
 
 
 if __name__ == "__main__":
